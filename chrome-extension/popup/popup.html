@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Quota Monitor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-logo">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.5 17.5A8 8 0 1 1 18.5 17.5" />
+        <line x1="12" y1="12" x2="8.5" y2="8.5" />
+        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+      </svg>
+      <span class="header-title">Quota Monitor</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-refresh-all" class="btn-icon" title="Refresh all accounts">⟳</button>
+      <button id="btn-add-account" class="btn-primary">+ Add</button>
+    </div>
+  </div>
+
+  <!-- Progress Banner -->
+  <div id="progress-banner" class="progress-banner">
+    <span id="progress-text">Refreshing...</span>
+  </div>
+
+  <!-- Account List -->
+  <div id="account-list" class="account-list">
+    <!-- Account cards will be dynamically injected here -->
+  </div>
+
+  <!-- Empty State -->
+  <div id="empty-state" class="empty-state" style="display: none;">
+    <div class="empty-icon">📊</div>
+    <div class="empty-title">No Accounts Logged In</div>
+    <div class="empty-sub">Monitor your Google Antigravity model quotas and credits by logging in.</div>
+    <button id="btn-add-empty" class="btn-primary">Add Google Account</button>
+  </div>
+
+  <!-- JS Entrypoint -->
+  <script src="popup.js"></script>
+</body>
+</html>

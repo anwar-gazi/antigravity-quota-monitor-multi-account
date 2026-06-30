@@ -1,0 +1,142 @@
+{
+  "name": "antigravity-quota-monitor-multi-account",
+  "displayName": "Antigravity Quota Monitor (Multi Account)",
+  "description": "Multi-account quota monitor for Antigravity IDE. Add Google accounts via OAuth, track model quotas and prompt credits in the sidebar and status bar.",
+  "version": "0.2.1",
+  "publisher": "minhajulanwar",
+  "author": {
+    "name": "Minhajul Anwar",
+    "email": "minhaj.me.bd@gmail.com",
+    "url": "https://github.com/anwar-gazi",
+    "facebook": "https://www.facebook.com/minhajul.anwar.me",
+    "linkedin": "https://www.linkedin.com/in/anwargazi/"
+  },
+  "homepage": "https://github.com/anwar-gazi/antigravity-quota-monitor-multi-account#readme",
+  "bugs": {
+    "url": "https://github.com/anwar-gazi/antigravity-quota-monitor-multi-account/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anwar-gazi/antigravity-quota-monitor-multi-account"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "keywords": [
+    "antigravity",
+    "quota",
+    "credits",
+    "multi-account",
+    "balance",
+    "model",
+    "google-ai"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravity-quota",
+          "title": "Antigravity Quota",
+          "icon": "resources/icons/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-quota": [
+        {
+          "type": "webview",
+          "id": "antigravity-quota.accountsView",
+          "name": "Accounts",
+          "icon": "resources/icons/sidebar-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "antigravityQuota.addAccount",
+        "title": "Add Account",
+        "category": "Antigravity Quota"
+      },
+      {
+        "command": "antigravityQuota.refreshAll",
+        "title": "Refresh All Balances",
+        "category": "Antigravity Quota"
+      },
+      {
+        "command": "antigravityQuota.openPanel",
+        "title": "Open Quota Panel",
+        "category": "Antigravity Quota"
+      },
+      {
+        "command": "antigravityQuota.showLogs",
+        "title": "Show Logs",
+        "category": "Antigravity Quota"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Quota Monitor",
+      "properties": {
+        "antigravityQuota.pinnedModels": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Model IDs to highlight in the sidebar. Applies globally to all accounts."
+        },
+        "antigravityQuota.showCreditsInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show prompt credits in the status bar alongside model quotas."
+        },
+        "antigravityQuota.autoRefreshEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically refresh balances when the panel opens."
+        },
+        "antigravityQuota.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 240,
+          "description": "How often (in minutes) to auto-refresh account balances when auto-refresh is enabled."
+        },
+        "antigravityQuota.lowCreditThreshold": {
+          "type": "number",
+          "default": 100,
+          "minimum": 0,
+          "description": "Warn when prompt credits fall below this value."
+        },
+        "antigravityQuota.oauthClientId": {
+          "type": "string",
+          "default": "",
+          "description": "Custom Google OAuth Client ID. Leave empty to use the built-in default."
+        },
+        "antigravityQuota.oauthClientSecret": {
+          "type": "string",
+          "default": "",
+          "description": "Custom Google OAuth Client Secret (required if using a custom Client ID)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "watch": "node scripts/build.js --watch",
+    "compile": "tsc --noEmit",
+    "package": "npm run build && npx -y @vscode/vsce package --no-dependencies",
+    "package:vsix": "npm run build && npx -y @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.20.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.12.0"
+  },
+  "license": "CC-BY-NC-SA-4.0"
+}

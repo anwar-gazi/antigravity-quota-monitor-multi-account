@@ -1,0 +1,10 @@
+node_modules/
+out/
+.vscode-test/
+*.vsix
+*.map
+.DS_Store
+.env
+.inject-payload.json
+.inject-worker.js
+davis-extracted/

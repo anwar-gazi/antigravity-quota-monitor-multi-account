@@ -1,0 +1,8 @@
+src/**
+scripts/**
+tsconfig.json
+*.map
+.vscode/**
+node_modules/**
+davissss2.antigravity-account-0.2.4.vsix
+antigravity-quota-monitor-0.1.0.vsix
